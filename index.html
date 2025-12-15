@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="c:\Users\DELL\Downloads\Gemini_Generated_Image_c7pdx7c7pdx7c7pd.png">
+  <img src="c:\Users\DELL\Downloads\Gemini_Generated_Image_c7pdx7c7pdx7c7pd.png" class="slow-bounce" width="100" height="100" alt="Calculator">
+
+  <title>Samuel's Smart Calculator</title>
+  <style>
+    :root {
+      --background-color: #f0f0f0;
+      --text-color: #000;
+      --calc-bg: #fff;
+      --btn-bg: #e0e0e0;
+      --btn-hover: #d0d0d0;
+      --equal-bg: #28a745;
+      --clear-bg: #dc3545;
+      --special-bg: #007bff;
+    }
+
+    body.dark {
+      --bg-color: #121212;
+      --display-bg: #fff;
+      --text-color: #fff;
+      --calc-bg: #1c1c1c;
+      --btn-bg: #333;
+      --btn-hover: #444;
+      --special-bg: #0d6efd;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: var(--bg-color);
+      color: var(--text-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      margin: 0;
+      transition: 0.3s;
+      padding: 10px;
+    }
+
+    h2 {
+      margin: 20px 0 5px;
+      text-align: center;
+      font-size: 22px;
+      image - size: 60px;
+    }
+
+    img.slow-bounce {
+      animation: bounce 6s infinite ease-in-out;
+      display: inline-block;
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-20px); /* How high it jumps */
+      }
+    }
+
+    .top-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+    }
+
+    .mode-toggle, .voice-btn {
+      background: var(--btn-bg);
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      color: var(--text-color);
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mode-toggle:hover, .voice-btn:hover {
+      background: var(--btn-hover);
+    }
+
+
+    .calculator {
+      background: var(--calc-bg);
+      border-radius: 20px;
+      padding: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      width: 100%;
+      max-width: 370px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: 0.3s;
+    }
+
+    .display {
+      width: 100%;
+      height: 70px;
+      text-align: right;
+      background: #000;
+      color: #0f0;
+      font-size: 28px;
+      border: none;
+      margin-bottom: 15px;
+      padding: 10px;
+      border-radius: 12px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      width: 100%;
+    }
+
+    button {
+      height: 65px;
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--btn-bg);
+      color: var(--text-color);
+      transition: all 0.2s ease-in-out;
+    }
+
+    button:hover {
+      transform: scale(1.03);
+      background: var(--btn-hover);
+    }
+
+    .equal {
+      background: var(--equal-bg);
+      color: #fff;
+    }
+
+    .equal:hover {
+      background: #34d058;
+    }
+
+    .clear {
+      background: var(--clear-bg);
+      color: #fff;
+    }
+
+    .clear:hover {
+      background: #ff4b5c;
+    }
+
+    .special {
+      background: var(--special-bg);
+      color: #fff;
+    }
+
+    .special:hover {
+      background: #0b5ed7;
+    }
+
+    .history {
+      background: var(--calc-bg);
+      padding: 15px;
+      border-radius: 15px;
+      width: 100%;
+      max-width: 370px;
+      margin-top: 15px;
+      max-height: 200px;
+      overflow-y: auto;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+
+    .history h3 {
+      margin-top: 0;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    .history-item {
+      font-size: 14px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--btn-hover);
+      padding-bottom: 4px;
+    }
+
+    @media (max-width: 480px) {
+      h2 { font-size: 20px; }
+      .display { font-size: 24px; height: 60px; }
+      button { font-size: 16px; height: 55px; }
+      .buttons { gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <h2>📱 Samuel’s Smart Calculator</h2>
+
+  <div class="top-controls">
+    <button class="mode-toggle" onclick="toggleMode()">🌙 Dark Mode</button>
+    <button class="voice-btn" onclick="startVoice()">🎙️ Speak</button>
+  </div>
+
+  <div class="calculator">
+    <input type="text" class="display" id="display" disabled>
+
+    <div class="buttons">
+      <button class="clear" onclick="clearDisplay()">C</button>
+      <button onclick="deleteChar()">⌫</button>
+      <button onclick="appendOperator('%')">%</button>
+      <button onclick="appendOperator('/')">÷</button>
+      <button onclick="appendFunction('Math.sqrt(')">√</button>
+
+      <button onclick="appendFunction('Math.sin(')">sin</button>
+      <button onclick="appendFunction('Math.cos(')">cos</button>
+      <button onclick="appendFunction('Math.tan(')">tan</button>
+      <button onclick="appendFunction('Math.log10(')">log</button>
+      <button onclick="appendOperator('*')">×</button>
+
+      <button onclick="appendNumber('7')">7</button>
+      <button onclick="appendNumber('8')">8</button>
+      <button onclick="appendNumber('9')">9</button>
+      <button onclick="appendOperator('-')">−</button>
+      <button onclick="appendConstant('Math.PI')">π</button>
+
+      <button onclick="appendNumber('4')">4</button>
+      <button onclick="appendNumber('5')">5</button>
+      <button onclick="appendNumber('6')">6</button>
+      <button onclick="appendOperator('+')">+</button>
+      <button onclick="appendConstant('Math.E')">e</button>
+
+      <button onclick="appendNumber('1')">1</button>
+      <button onclick="appendNumber('2')">2</button>
+      <button onclick="appendNumber('3')">3</button>
+      <button onclick="appendNumber('0')">0</button>
+      <button onclick="appendNumber('.')">.</button>
+
+      <button class="special" onclick="appendParenthesis('(')">(</button>
+      <button class="special" onclick="appendParenthesis(')')">)</button>
+      <button class="equal" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <div class="history">
+    <h3>🕒 History</h3>
+    <div id="historyList"></div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+    const historyList = document.getElementById('historyList');
+    const body = document.body;
+    const toggleBtn = document.querySelector('.mode-toggle');
+
+    function appendNumber(num) { display.value += num; }
+    function appendOperator(op) { display.value += op; }
+    function appendFunction(func) { display.value += func; }
+    function appendConstant(value) { display.value += value; }
+    function appendParenthesis(p) { display.value += p; }
+
+    function clearDisplay() { display.value = ''; }
+    function deleteChar() { display.value = display.value.slice(0, -1); }
+
+    function calculate() {
+      try {
+        const result = eval(display.value);
+        addToHistory(display.value, result);
+        speak(`The result is ${result}`);
+        display.value = result;
+      } catch {
+        display.value = 'Error';
+        speak('Error in calculation');
+      }
+    }
+
+    function addToHistory(expression, result) {
+      const div = document.createElement('div');
+      div.classList.add('history-item');
+      div.textContent = `${expression} = ${result}`;
+      historyList.prepend(div);
+    }
+
+    function toggleMode() {
+      body.classList.toggle('dark');
+      toggleBtn.textContent = body.classList.contains('dark') ? '☀️ Light Mode' : '🌙 Dark Mode';
+    }
+
+    // 🎙️ Voice Input
+    function startVoice() {
+      if (!('webkitSpeechRecognition' in window)) {
+        alert('Speech recognition not supported on this browser.');
+        return;
+      }
+      const recognition = new webkitSpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.start();
+      recognition.onresult = function (event) {
+        const speech = event.results[0][0].transcript;
+        display.value = speech
+          .replace(/plus/gi, '+')
+          .replace(/minus/gi, '-')
+          .replace(/times/gi, '*')
+          .replace(/divide/gi, '/')
+          .replace(/into/gi, '*')
+          .replace(/by/gi, '/');
+        calculate();
+      };
+    }
+
+    // 🔊 Speech Output
+    function speak(text) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      speechSynthesis.speak(utterance);
+    }
+  </script>
+</body>
+</html>
